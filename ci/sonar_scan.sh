@@ -15,10 +15,12 @@ trap cleanup EXIT
 # A clean clone holds only committed files, so .env files and reports are never sent
 git clone -q --no-hardlinks . "$SOURCE/src"
 
-# The analysis runs in a temporary container; SonarQube Cloud does the processing
-docker create --name "$NAME" --memory 700m \
+# The analysis runs in a temporary container limited to 700 MB of RAM. Loading the
+# Python rules needs a larger Java heap, so the rest may use up to 700 MB of swap.
+docker create --name "$NAME" --memory 700m --memory-swap 1400m \
     -e SONAR_TOKEN -e SONAR_HOST_URL=https://sonarcloud.io \
-    -e SONAR_SCANNER_JAVA_OPTS="-Xmx384m" \
+    -e SONAR_SCANNER_OPTS="-Xmx64m" \
+    -e SONAR_SCANNER_JAVA_OPTS="-Xmx768m -XX:+UseSerialGC" \
     "$SONAR_IMAGE" -Dsonar.qualitygate.wait=true -Dsonar.qualitygate.timeout=300 >/dev/null
 docker cp -q "$SOURCE/src/." "$NAME:/usr/src"
 docker start -a "$NAME"
