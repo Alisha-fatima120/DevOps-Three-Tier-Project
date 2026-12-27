@@ -42,7 +42,7 @@ for _ in $(seq 1 60); do
     if sql 'SELECT 1 FROM users LIMIT 1' >/dev/null 2>&1; then ready=yes; break; fi
     sleep 3
 done
-if [ "$ready" != yes ]; then
+if [[ "$ready" != yes ]]; then
     echo "FAIL: database did not become ready"; docker logs --tail 20 "$ID-database"; exit 1
 fi
 echo "PASS: database started and the users table exists"

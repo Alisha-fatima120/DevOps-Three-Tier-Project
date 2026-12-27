@@ -14,7 +14,7 @@ grep -F 'Backend API is working!' <<<"$(get devops-backend http://localhost/api)
 echo "PASS: backend API responds"
 
 records=$(get devops-frontend http://localhost/api/users | grep -o '"id":' | wc -l)
-[ "$records" -gt 0 ]
+[[ "$records" -gt 0 ]]
 echo "PASS: MySQL data is available through the application ($records user records)"
 
 docker inspect -f 'MySQL container started at {{.State.StartedAt}}, volume {{(index .Mounts 0).Name}}' devops-database

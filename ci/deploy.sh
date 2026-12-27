@@ -36,7 +36,7 @@ if ! healthy; then
     up "$old_frontend" "$old_backend"
     exit 1
 fi
-[ "$db_before" = "$(state)" ] || { echo "ERROR: the database container changed"; exit 1; }
+[[ "$db_before" == "$(state)" ]] || { echo "ERROR: the database container changed"; exit 1; }
 
 echo "Health check passed. The MySQL container was not restarted."
 docker ps --filter name=devops- --format 'table {{.Names}}\t{{.Image}}\t{{.Status}}'
