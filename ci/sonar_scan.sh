@@ -17,10 +17,12 @@ git clone -q --no-hardlinks . "$SOURCE/src"
 
 # The analysis runs in a temporary container limited to 700 MB of RAM. The Python
 # and JavaScript analysers need about 1.8 GB together, so the rest goes to swap.
+# Node.js takes longer than its default 15 seconds to connect on this small server.
 docker create --name "$NAME" --memory 700m --memory-swap 2700m \
     -e SONAR_TOKEN -e SONAR_HOST_URL=https://sonarcloud.io \
     -e SONAR_SCANNER_OPTS="-Xmx64m" \
     -e SONAR_SCANNER_JAVA_OPTS="-Xmx768m -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -XX:MinHeapFreeRatio=10 -XX:MaxHeapFreeRatio=30" \
-    "$SONAR_IMAGE" -Dsonar.javascript.node.maxspace=768 -Dsonar.qualitygate.wait=true -Dsonar.qualitygate.timeout=300 >/dev/null
+    "$SONAR_IMAGE" -Dsonar.javascript.node.maxspace=640 -Dsonar.javascript.node.timeout=300000 \
+    -Dsonar.qualitygate.wait=true -Dsonar.qualitygate.timeout=300 >/dev/null
 docker cp -q "$SOURCE/src/." "$NAME:/usr/src"
 docker start -a "$NAME"
