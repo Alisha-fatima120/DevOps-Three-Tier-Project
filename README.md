@@ -47,3 +47,9 @@ This project showcases a Dockerized 3-tier web application. It includes a Flask-
 
 Selenium tests check the running application in headless Chrome. They run in the
 Jenkins pipeline after each deployment. See [tests/selenium](tests/selenium/README.md).
+
+## Code Quality
+
+SonarQube Cloud analyzes the source code in the Jenkins pipeline before the images are
+scanned and pushed. The settings are in `sonar-project.properties`. The access token is
+kept in Jenkins Credentials under the ID `sonarcloud-token`.

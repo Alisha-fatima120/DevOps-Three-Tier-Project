@@ -46,6 +46,14 @@ pipeline {
             }
         }
 
+        stage('SonarQube Analysis') {
+            steps {
+                withCredentials([string(credentialsId: 'sonarcloud-token', variable: 'SONAR_TOKEN')]) {
+                    sh 'bash ci/sonar_scan.sh'
+                }
+            }
+        }
+
         stage('Security Scan') {
             steps {
                 sh 'bash ci/scan.sh "$TAG"'
