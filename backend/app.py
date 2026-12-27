@@ -1,11 +1,37 @@
+
 from flask import Flask, jsonify
+import mysql.connector
 
 app = Flask(__name__)
 
+def get_db_connection():
+    return mysql.connector.connect(
+        host="database",
+        user="db_user",
+        password="db_password",
+        database="mydb"
+    )
+
 @app.route('/api')
-def api():
-    return jsonify(message="Hello from the backend!")
+def home():
+    return jsonify(message="Backend API is working!")
+
+@app.route('/api/users')
+def get_users():
+    try:
+        connection = get_db_connection()
+        cursor = connection.cursor(dictionary=True)
+
+        cursor.execute("SELECT * FROM users")
+        users = cursor.fetchall()
+
+        cursor.close()
+        connection.close()
+
+        return jsonify(users)
+
+    except Exception as error:
+        return jsonify(error=str(error)), 500
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=80)
-
