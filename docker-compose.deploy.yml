@@ -1,0 +1,6 @@
+# Used by Jenkins: runs the published images instead of building on the server
+services:
+  frontend:
+    image: ${FRONTEND_IMAGE}
+  backend:
+    image: ${BACKEND_IMAGE}
