@@ -87,6 +87,18 @@ pipeline {
                 sh 'bash ci/verify.sh'
             }
         }
+
+        stage('Selenium Tests') {
+            steps {
+                sh 'bash ci/selenium_test.sh'
+            }
+            post {
+                always {
+                    junit testResults: 'selenium-reports/junit.xml', allowEmptyResults: true
+                    archiveArtifacts artifacts: 'selenium-reports/**', allowEmptyArchive: true
+                }
+            }
+        }
     }
 
     post {
