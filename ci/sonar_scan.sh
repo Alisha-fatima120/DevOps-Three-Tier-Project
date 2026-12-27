@@ -15,6 +15,10 @@ trap cleanup EXIT
 # A clean clone holds only committed files, so .env files and reports are never sent
 git clone -q --no-hardlinks . "$SOURCE/src"
 
+# Add the coverage report created by the Unit Tests stage
+mkdir -p "$SOURCE/src/unit-reports"
+cp unit-reports/coverage.xml "$SOURCE/src/unit-reports/"
+
 # The analysis runs in a temporary container limited to 700 MB of RAM. The Python
 # and JavaScript analysers need about 1.8 GB together, so the rest goes to swap.
 # Node.js takes longer than its default 15 seconds to connect on this small server.
