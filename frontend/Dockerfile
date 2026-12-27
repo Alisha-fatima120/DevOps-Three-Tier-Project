@@ -1,17 +1,18 @@
-#Taking python base image 
 FROM python:3.13-slim
 
-#Creating working dir
 WORKDIR /app
 
-#Copy dependencies
+# Install only the exact, checksum-verified versions listed in requirements.txt
 COPY requirements.txt .
-#Install dependencies
-RUN pip install -r requirements.txt
+RUN pip install --no-cache-dir --only-binary :all: --require-hashes -r requirements.txt
 
-#copy code here 
-COPY . .
+# Copy only the files the application needs
+COPY app.py .
+COPY templates ./templates
 
-#command to run python 
-CMD ["python", "app.py"]
+# Run as an unprivileged user instead of root
+RUN useradd --system --no-create-home appuser
+USER appuser
 
+# Waitress is a production web server. It must accept connections from other containers.
+CMD ["waitress-serve", "--host=0.0.0.0", "--port=80", "app:app"]
