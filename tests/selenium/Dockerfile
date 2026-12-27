@@ -8,9 +8,9 @@ RUN apt-get update && \
 
 WORKDIR /tests
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir --only-binary :all: --require-hashes -r requirements.txt
 
-COPY . .
+COPY conftest.py pytest.ini test_api.py test_dashboard.py ./
 RUN mkdir -p reports && chown tester reports
 USER tester
 
