@@ -25,6 +25,7 @@ pipeline {
                     env.TAG = sh(script: 'git rev-parse --short=7 HEAD', returnStdout: true).trim()
                 }
                 sh 'git log -1 --oneline && ls'
+                sh 'grep -E "MemAvailable|SwapFree" /proc/meminfo; df -h /var/jenkins_home'
             }
         }
 
@@ -78,6 +79,12 @@ pipeline {
         stage('Deploy') {
             steps {
                 sh 'bash ci/deploy.sh "$TAG"'
+            }
+        }
+
+        stage('Verify') {
+            steps {
+                sh 'bash ci/verify.sh'
             }
         }
     }
