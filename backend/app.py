@@ -1,3 +1,4 @@
+import os
 
 from flask import Flask, jsonify
 import mysql.connector
@@ -6,10 +7,10 @@ app = Flask(__name__)
 
 def get_db_connection():
     return mysql.connector.connect(
-        host="database",
-        user="db_user",
-        password="db_password",
-        database="mydb"
+        host=os.environ.get("DB_HOST", "database"),
+        user=os.environ["DB_USER"],
+        password=os.environ["DB_PASSWORD"],
+        database=os.environ["DB_NAME"]
     )
 
 @app.route('/api')

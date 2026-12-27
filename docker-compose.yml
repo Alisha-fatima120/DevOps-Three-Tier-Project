@@ -16,6 +16,11 @@ services:
     container_name: devops-backend
     expose:
       - "80"
+    environment:
+      DB_HOST: database
+      DB_NAME: ${MYSQL_DATABASE}
+      DB_USER: ${MYSQL_USER}
+      DB_PASSWORD: ${MYSQL_PASSWORD:?set MYSQL_PASSWORD in the .env file}
     depends_on:
       - database
     networks:
