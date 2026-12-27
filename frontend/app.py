@@ -1,8 +1,14 @@
+import secrets
 
 from flask import Flask, render_template, jsonify
+from flask_wtf.csrf import CSRFProtect
 import requests
 
 app = Flask(__name__)
+# Signs CSRF tokens. A new random key is created each time the container starts.
+app.config['SECRET_KEY'] = secrets.token_hex(32)
+csrf = CSRFProtect()
+csrf.init_app(app)
 
 @app.route('/')
 def home():
@@ -19,6 +25,3 @@ def users():
 
     except requests.RequestException:
         return jsonify(error="Backend unavailable"), 503
-
-if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=80)

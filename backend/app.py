@@ -1,9 +1,15 @@
 import os
+import secrets
 
 from flask import Flask, jsonify
+from flask_wtf.csrf import CSRFProtect
 import mysql.connector
 
 app = Flask(__name__)
+# Signs CSRF tokens. A new random key is created each time the container starts.
+app.config['SECRET_KEY'] = secrets.token_hex(32)
+csrf = CSRFProtect()
+csrf.init_app(app)
 
 def get_db_connection():
     return mysql.connector.connect(
@@ -33,6 +39,3 @@ def get_users():
 
     except Exception as error:
         return jsonify(error=str(error)), 500
-
-if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=80)

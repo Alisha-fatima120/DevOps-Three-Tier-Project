@@ -53,3 +53,12 @@ Jenkins pipeline after each deployment. See [tests/selenium](tests/selenium/READ
 SonarQube Cloud analyzes the source code in the Jenkins pipeline before the images are
 scanned and pushed. The settings are in `sonar-project.properties`. The access token is
 kept in Jenkins Credentials under the ID `sonarcloud-token`.
+
+## Python Dependencies
+
+`requirements.in` in each application folder lists the packages the code uses. `requirements.txt`
+is the lock file with exact versions and checksums. After changing `requirements.in`, run:
+
+```
+pip-compile --strip-extras --generate-hashes --no-emit-index-url -o requirements.txt requirements.in
+```
