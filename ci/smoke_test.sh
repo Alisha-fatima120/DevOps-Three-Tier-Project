@@ -14,11 +14,19 @@ cleanup() {
 trap cleanup EXIT
 cleanup
 
+# Random throwaway passwords, used only by the temporary test containers
+new_password() { head -c 48 /dev/urandom | base64 | tr -dc 'A-Za-z0-9' | head -c 32; }
+MYSQL_ROOT_PASSWORD=$(new_password)
+MYSQL_PASSWORD=$(new_password)
+DB_PASSWORD=$MYSQL_PASSWORD
+export MYSQL_ROOT_PASSWORD MYSQL_PASSWORD DB_PASSWORD
+
 docker network create "$ID-net" >/dev/null
 docker run -d --name "$ID-database" --network "$ID-net" --network-alias database \
-    --memory 600m "$REGISTRY/devops-database:$TAG" \
+    --memory 600m -e MYSQL_ROOT_PASSWORD -e MYSQL_PASSWORD "$REGISTRY/devops-database:$TAG" \
     --innodb-buffer-pool-size=64M --performance-schema=OFF >/dev/null
 docker run -d --name "$ID-backend" --network "$ID-net" --network-alias backend \
+    -e DB_HOST=database -e DB_NAME=mydb -e DB_USER=db_user -e DB_PASSWORD \
     "$REGISTRY/devops-backend:$TAG" >/dev/null
 docker run -d --name "$ID-frontend" --network "$ID-net" \
     "$REGISTRY/devops-frontend:$TAG" >/dev/null
