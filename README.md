@@ -41,3 +41,9 @@ This project showcases a Dockerized 3-tier web application. It includes a Flask-
 
    ```bash
    docker-compose build
+   ```
+
+## Automated Browser Tests
+
+Selenium tests check the running application in headless Chrome. They run in the
+Jenkins pipeline after each deployment. See [tests/selenium](tests/selenium/README.md).
