@@ -46,6 +46,17 @@ pipeline {
             }
         }
 
+        stage('Unit Tests') {
+            steps {
+                sh 'bash ci/unit_test.sh'
+            }
+            post {
+                always {
+                    junit testResults: 'unit-reports/junit.xml', allowEmptyResults: true
+                }
+            }
+        }
+
         stage('SonarQube Analysis') {
             steps {
                 withCredentials([string(credentialsId: 'sonarcloud-token', variable: 'SONAR_TOKEN')]) {

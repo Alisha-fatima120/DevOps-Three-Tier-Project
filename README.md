@@ -43,6 +43,11 @@ This project showcases a Dockerized 3-tier web application. It includes a Flask-
    docker-compose build
    ```
 
+## Unit Tests
+
+The unit tests in `tests/unit` check the backend and frontend code without a database.
+`ci/unit_test.sh` runs them in the pipeline and creates the coverage report for SonarQube.
+
 ## Automated Browser Tests
 
 Selenium tests check the running application in headless Chrome. They run in the
@@ -56,7 +61,7 @@ kept in Jenkins Credentials under the ID `sonarcloud-token`.
 
 ## Python Dependencies
 
-`requirements.in` in each application folder lists the packages the code uses. `requirements.txt`
+`requirements.in` in each application and test folder lists the packages the code uses. `requirements.txt`
 is the lock file with exact versions and checksums. After changing `requirements.in`, run:
 
 ```
