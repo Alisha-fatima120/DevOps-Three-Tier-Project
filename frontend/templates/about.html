@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}About | Basta{% endblock %}
+{% block content %}
+<div class="wrap page narrow text">
+    <h1>A shop that fits in one bag</h1>
+    <p>Basta means school bag. The shop has one rule: if a student would not carry it to campus or keep it on a hostel desk, we do not list it.</p>
+    <p>That is why there are 16 products and not 16,000. You can look through all of them between two classes.</p>
+    <h2>How this website works</h2>
+    <p>Basta was built for a university DevOps project. The pages come from a frontend server. When you create an account, the frontend asks a backend server to save it, and the backend writes it to a MySQL database.</p>
+    <p>Every change to the website is built, tested and released automatically.</p>
+    <a class="button" href="{{ url_for('shop') }}">Shop all products</a>
+</div>
+{% endblock %}

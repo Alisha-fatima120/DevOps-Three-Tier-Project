@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <link rel="icon" href="data:,">
+    <title>DevOps Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .sidebar {
+            width: 240px;
+            height: 100vh;
+            background: #172554;
+            color: white;
+            position: fixed;
+            padding: 30px 20px;
+        }
+
+        .sidebar h2 {
+            margin-bottom: 40px;
+            font-size: 22px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #cbd5e1;
+            text-decoration: none;
+            padding: 14px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+        }
+
+        .sidebar a.active,
+        .sidebar a:hover {
+            background: #2563eb;
+            color: white;
+        }
+
+        .main {
+            margin-left: 240px;
+            padding: 35px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+        }
+
+        .status {
+            background: #dcfce7;
+            color: #15803d;
+            padding: 10px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            margin-bottom: 35px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+        }
+
+        .card p {
+            color: #64748b;
+            margin-bottom: 15px;
+        }
+
+        .card h2 {
+            font-size: 30px;
+        }
+
+        .section {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+        }
+
+        .section h2 {
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .badge {
+            background: #dcfce7;
+            color: #15803d;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+        }
+
+        .services {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .service {
+            padding: 18px;
+            background: #f8fafc;
+            border-radius: 10px;
+            border-left: 4px solid #2563eb;
+        }
+
+        .service h3 {
+            margin-bottom: 10px;
+        }
+
+        .service p {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .status.offline,
+        .badge.offline {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .status.checking,
+        .badge.checking {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        .online-text {
+            color: #15803d;
+        }
+
+        .offline-text {
+            color: #b91c1c;
+        }
+
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .toolbar input {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        input {
+            padding: 11px 13px;
+            border: 1px solid #94a3b8;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        button {
+            padding: 11px 16px;
+            border: 1px solid #1d4ed8;
+            border-radius: 8px;
+            background: #1d4ed8;
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1e3a8a;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        button.plain {
+            background: white;
+            color: #1d4ed8;
+        }
+
+        button.plain:hover {
+            background: #dbeafe;
+        }
+
+        button.danger {
+            background: white;
+            border-color: #b91c1c;
+            color: #b91c1c;
+        }
+
+        button.danger:hover {
+            background: #fee2e2;
+        }
+
+        td button {
+            padding: 6px 12px;
+            margin-right: 6px;
+            font-size: 13px;
+        }
+
+        .table-box {
+            overflow-x: auto;
+        }
+
+        .message {
+            min-height: 20px;
+            margin-bottom: 10px;
+            color: #15803d;
+            font-weight: bold;
+        }
+
+        .message.error {
+            color: #b91c1c;
+        }
+
+        .service .badge {
+            display: inline-block;
+            margin-top: 12px;
+        }
+
+        dialog {
+            margin: auto;
+            padding: 28px;
+            width: min(420px, 92vw);
+            border: none;
+            border-radius: 12px;
+            color: #1e293b;
+        }
+
+        dialog::backdrop {
+            background: rgba(15, 23, 42, 0.6);
+        }
+
+        dialog h2 {
+            margin-bottom: 18px;
+        }
+
+        dialog label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        dialog input {
+            width: 100%;
+            margin-bottom: 16px;
+        }
+
+        .dialog-buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        footer {
+            text-align: center;
+            color: #475569;
+            padding: 25px;
+        }
+
+        @media(max-width: 800px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .cards, .services {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <h2>⚡ DevOps Cloud</h2>
+        <a href="#" class="active">Dashboard</a>
+        <a href="#users">User Management</a>
+        <a href="#services">Infrastructure</a>
+        <a href="#database">Database</a>
+        <a href="{{ url_for('home') }}">Back to shop</a>
+    </aside>
+
+    <main class="main">
+
+        <div class="header">
+            <div>
+                <h1>Dashboard Overview</h1>
+                <p>Welcome to your Three-Tier DevOps Application</p>
+            </div>
+            <span class="status checking" id="appStatus">Checking...</span>
+        </div>
+
+        <div class="cards">
+            <div class="card">
+                <p>Total Users</p>
+                <h2 id="totalUsers">--</h2>
+            </div>
+
+            <div class="card">
+                <p>Backend Status</p>
+                <h2 id="backendStatus">Checking</h2>
+            </div>
+
+            <div class="card">
+                <p>Database Status</p>
+                <h2 id="databaseStatus">Checking</h2>
+            </div>
+        </div>
+
+        <section class="section" id="users">
+            <h2>User Management</h2>
+
+            <div class="toolbar">
+                <input type="search" id="search" placeholder="Search by name or email" aria-label="Search users">
+                <button type="button" id="addButton">Add user</button>
+                <button type="button" id="exportButton" class="plain">Download list</button>
+            </div>
+            <output class="message" id="message"></output>
+
+            <div class="table-box">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Username</th>
+                            <th>Email</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="userTable">
+                        <tr>
+                            <td colspan="4">Loading users...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="section" id="services">
+            <h2>Infrastructure Overview</h2>
+
+            <div class="services">
+                <div class="service">
+                    <h3>Frontend</h3>
+                    <p>Flask Web Application</p>
+                    <span class="badge">Running</span>
+                </div>
+
+                <div class="service">
+                    <h3>Backend</h3>
+                    <p>Flask REST API</p>
+                    <p>Answered by: <strong id="serverName">-</strong></p>
+                    <span class="badge checking" id="backendBadge">Checking</span>
+                </div>
+
+                <div class="service" id="database">
+                    <h3>Database</h3>
+                    <p>MySQL 8.0</p>
+                    <p>Response time: <strong id="databaseTime">-</strong></p>
+                    <span class="badge checking" id="databaseBadge">Checking</span>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            Three-Tier DevOps Project | AWS EC2 | Docker | Kubernetes<br>
+            Last checked: <span id="lastChecked">-</span>
+        </footer>
+
+    </main>
+
+    <dialog id="userDialog" aria-labelledby="dialogTitle">
+        <h2 id="dialogTitle">Add user</h2>
+        <form id="userForm">
+            <label for="nameInput">Name</label>
+            <input id="nameInput" type="text" minlength="2" maxlength="50" autocomplete="off" required>
+            <label for="emailInput">Email</label>
+            <input id="emailInput" type="email" maxlength="100" autocomplete="off" required>
+            <output class="message error" id="formMessage"></output>
+            <div class="dialog-buttons">
+                <button type="button" class="plain" id="cancelButton">Cancel</button>
+                <button type="submit" id="saveButton">Save</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog id="deleteDialog" aria-labelledby="deleteTitle">
+        <h2 id="deleteTitle">Delete user</h2>
+        <p id="deleteText"></p>
+        <output class="message error" id="deleteMessage"></output>
+        <div class="dialog-buttons">
+            <button type="button" class="plain" id="keepButton">Cancel</button>
+            <button type="button" class="danger" id="deleteButton">Delete</button>
+        </div>
+    </dialog>
+
+    <script>
+        const SAMPLE_EMAILS = new Set(['alisha@example.com', 'ahmed@example.com', 'sara@example.com']);
+        const byId = id => document.getElementById(id);
+        const csrfToken = document.querySelector('meta[name="csrf-token"]').content;
+        let users = [];
+        let selected = null;
+
+        async function api(path, method = 'GET', data = undefined) {
+            const response = await fetch(path, {
+                method,
+                headers: { 'Content-Type': 'application/json', 'X-CSRFToken': csrfToken },
+                body: data && JSON.stringify(data)
+            });
+            const isJson = (response.headers.get('Content-Type') || '').includes('application/json');
+            const result = isJson ? await response.json() : { error: 'Reload the page and try again' };
+            if (!response.ok) throw new Error(result.error || 'The request failed');
+            return result;
+        }
+
+        function showMessage(text, isError = false) {
+            byId('message').textContent = text;
+            byId('message').classList.toggle('error', isError);
+        }
+
+        function button(text, style, action) {
+            const element = document.createElement('button');
+            element.type = 'button';
+            element.className = style;
+            element.textContent = text;
+            element.addEventListener('click', action);
+            return element;
+        }
+
+        function messageRow(text) {
+            const row = document.createElement('tr');
+            row.insertCell().textContent = text;
+            row.cells[0].colSpan = 4;
+            return row;
+        }
+
+        // Text from visitors is added with textContent, so it can never run as code
+        function userRow(user) {
+            const row = document.createElement('tr');
+            [user.id, user.username, user.email].forEach(value => {
+                row.insertCell().textContent = value;
+            });
+            const actions = row.insertCell();
+            if (SAMPLE_EMAILS.has(user.email)) {
+                actions.textContent = 'Sample user';
+            } else {
+                actions.append(
+                    button('Edit', 'plain', () => openForm(user)),
+                    button('Delete', 'danger', () => openDelete(user))
+                );
+            }
+            return row;
+        }
+
+        function showUsers() {
+            const text = byId('search').value.trim().toLowerCase();
+            const matches = users.filter(user =>
+                `${user.username} ${user.email}`.toLowerCase().includes(text));
+            byId('totalUsers').textContent = users.length;
+            byId('userTable').replaceChildren(
+                ...(matches.length ? matches.map(userRow) : [messageRow('No users found.')]));
+        }
+
+        async function loadUsers() {
+            try {
+                users = await api('/api/users');
+                showUsers();
+            } catch (error) {
+                console.warn(error);
+                byId('totalUsers').textContent = 'N/A';
+                byId('userTable').replaceChildren(messageRow('Backend connection unavailable.'));
+            }
+        }
+
+        function showState(name, online) {
+            const text = byId(`${name}Status`);
+            const badge = byId(`${name}Badge`);
+            text.textContent = online ? 'Online' : 'Offline';
+            text.className = online ? 'online-text' : 'offline-text';
+            badge.textContent = online ? 'Running' : 'Not responding';
+            badge.className = online ? 'badge' : 'badge offline';
+        }
+
+        async function checkHealth() {
+            let health = {};
+            try {
+                health = await api('/api/health');
+            } catch (error) {
+                console.warn(error);
+            }
+            const backendOnline = health.backend === 'online';
+            const databaseOnline = health.database === 'online';
+            showState('backend', backendOnline);
+            showState('database', databaseOnline);
+            byId('serverName').textContent = health.server || '-';
+            byId('databaseTime').textContent = databaseOnline ? `${health.database_ms} ms` : '-';
+            byId('appStatus').textContent = databaseOnline ? '● Application Online' : '● Service problem';
+            byId('appStatus').className = databaseOnline ? 'status' : 'status offline';
+            byId('lastChecked').textContent = new Date().toLocaleTimeString();
+        }
+
+        function openForm(user = null) {
+            selected = user;
+            byId('dialogTitle').textContent = user ? 'Edit user' : 'Add user';
+            byId('nameInput').value = user ? user.username : '';
+            byId('emailInput').value = user ? user.email : '';
+            byId('formMessage').textContent = '';
+            byId('userDialog').showModal();
+        }
+
+        function openDelete(user) {
+            selected = user;
+            byId('deleteText').textContent = `Delete ${user.username} (${user.email})?`;
+            byId('deleteMessage').textContent = '';
+            byId('deleteDialog').showModal();
+        }
+
+        async function saveUser(event) {
+            event.preventDefault();
+            const data = { username: byId('nameInput').value, email: byId('emailInput').value };
+            byId('saveButton').disabled = true;
+            try {
+                const saved = selected
+                    ? await api(`/api/users/${selected.id}`, 'PUT', data)
+                    : await api('/api/users', 'POST', data);
+                byId('userDialog').close();
+                showMessage(`${saved.username} was saved.`);
+                await loadUsers();
+            } catch (error) {
+                byId('formMessage').textContent = error.message;
+            } finally {
+                byId('saveButton').disabled = false;
+            }
+        }
+
+        async function deleteUser() {
+            byId('deleteButton').disabled = true;
+            try {
+                await api(`/api/users/${selected.id}`, 'DELETE');
+                byId('deleteDialog').close();
+                showMessage(`${selected.username} was deleted.`);
+                await loadUsers();
+            } catch (error) {
+                byId('deleteMessage').textContent = error.message;
+            } finally {
+                byId('deleteButton').disabled = false;
+            }
+        }
+
+        // A leading quote stops spreadsheet programs from running a value as a formula
+        function csvValue(value) {
+            const text = String(value);
+            const safe = /^[=+@-]/.test(text) ? `'${text}` : text;
+            return `"${safe.replaceAll('"', '""')}"`;
+        }
+
+        function downloadList() {
+            const rows = [['ID', 'Username', 'Email'], ...users.map(user => [user.id, user.username, user.email])];
+            const csv = rows.map(row => row.map(csvValue).join(',')).join('\n');
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+            link.download = 'users.csv';
+            link.click();
+            URL.revokeObjectURL(link.href);
+        }
+
+        byId('search').addEventListener('input', showUsers);
+        byId('addButton').addEventListener('click', () => openForm());
+        byId('exportButton').addEventListener('click', downloadList);
+        byId('cancelButton').addEventListener('click', () => byId('userDialog').close());
+        byId('keepButton').addEventListener('click', () => byId('deleteDialog').close());
+        byId('deleteButton').addEventListener('click', deleteUser);
+        byId('userForm').addEventListener('submit', saveUser);
+
+        loadUsers();
+        checkHealth();
+        setInterval(checkHealth, 10000);
+    </script>
+
+</body>
+</html>
