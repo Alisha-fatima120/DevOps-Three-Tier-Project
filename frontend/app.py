@@ -254,7 +254,7 @@ def help_page():
 
 @app.get('/admin')
 def admin():
-    return render_template('admin.html')
+    return render_template('index.html')
 
 
 @app.errorhandler(404)
