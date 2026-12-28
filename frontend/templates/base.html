@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Basta: everything for your university bag{% endblock %}</title>
+    <link rel="icon" href="{{ url_for('static', filename='products/backpack.svg') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="top">
+        <div class="wrap">
+            <a class="brand" href="{{ url_for('home') }}">Basta</a>
+            <nav aria-label="Shop">
+                <a href="{{ url_for('shop') }}"{% if request.path == '/shop' and not request.args.category %} aria-current="page"{% endif %}>Shop all</a>
+                {% for key, name in categories.items() %}
+                <a href="{{ url_for('shop', category=key) }}"{% if request.args.category == key %} aria-current="page"{% endif %}>{{ name }}</a>
+                {% endfor %}
+            </nav>
+            <form class="search" action="{{ url_for('shop') }}">
+                <input type="search" name="q" value="{{ request.args.q or '' }}" maxlength="50" placeholder="Search the shop" aria-label="Search the shop">
+                <button type="submit">Search</button>
+            </form>
+            <div class="top-links">
+                <a href="{{ url_for('account') }}">{{ customer.name.split()[0]|truncate(12, true, '…') if customer else 'Account' }}</a>
+                <a href="{{ url_for('cart') }}" id="cartLink">Cart ({{ cart_count }})</a>
+            </div>
+        </div>
+    </header>
+
+    {% for message in get_flashed_messages() %}
+    <div class="notice"><output class="wrap">{{ message }}</output></div>
+    {% endfor %}
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="bottom">
+        <div class="wrap">
+            <p class="soft">Basta is a university DevOps project. No payment is taken and nothing is delivered.</p>
+            <nav aria-label="More pages">
+                <a href="{{ url_for('about') }}">About</a>
+                <a href="{{ url_for('help_page') }}">Help and delivery</a>
+                <a href="{{ url_for('account') }}">Your account</a>
+                <a href="{{ url_for('admin') }}">Admin</a>
+            </nav>
+        </div>
+    </footer>
+</body>
+</html>

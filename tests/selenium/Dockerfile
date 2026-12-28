@@ -10,7 +10,7 @@ WORKDIR /tests
 COPY requirements.txt .
 RUN pip install --no-cache-dir --only-binary :all: --require-hashes -r requirements.txt
 
-COPY conftest.py pytest.ini test_api.py test_dashboard.py ./
+COPY conftest.py pytest.ini test_api.py test_dashboard.py test_shop.py ./
 RUN mkdir -p reports && chown tester reports
 USER tester
 

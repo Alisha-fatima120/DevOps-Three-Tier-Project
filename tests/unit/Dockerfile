@@ -12,9 +12,9 @@ RUN for file in backend frontend tests/unit; do \
     done
 
 COPY backend/app.py backend/
-COPY frontend/app.py frontend/
+COPY frontend/app.py frontend/catalog.json frontend/
 COPY frontend/templates frontend/templates
-COPY tests/unit/coverage.ini tests/unit/conftest.py tests/unit/test_backend.py tests/unit/test_frontend.py tests/unit/test_security.py tests/unit/
+COPY tests/unit/coverage.ini tests/unit/conftest.py tests/unit/test_backend.py tests/unit/test_frontend.py tests/unit/test_security.py tests/unit/test_store.py tests/unit/
 
 RUN useradd --system --no-create-home tester && mkdir reports && chown tester reports
 USER tester

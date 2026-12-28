@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% from "macros.html" import totals_list %}
+{% block title %}Checkout | Basta{% endblock %}
+{% block content %}
+<div class="wrap page">
+    <h1>Checkout</h1>
+    <div class="split">
+        <div class="text">
+            <h2>Check your order</h2>
+            <ul class="lines">
+                {% for line in lines %}
+                <li>
+                    <img src="{{ url_for('static', filename='products/' ~ line.product.slug ~ '.svg') }}" alt="" width="70" height="70">
+                    <span>{{ line.quantity }} × {{ line.product.name }}</span>
+                    <span class="price">{{ line.total|rupees }}</span>
+                </li>
+                {% endfor %}
+            </ul>
+            <p>Ordering as <strong>{{ customer.name }}</strong> ({{ customer.email }})</p>
+        </div>
+        <aside class="summary" aria-label="Total">
+            <h2>Total</h2>
+            {{ totals_list(totals) }}
+            <form method="post">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" id="placeOrder">Place order</button>
+            </form>
+            <p>This is a practice shop. You will not be charged.</p>
+        </aside>
+    </div>
+</div>
+{% endblock %}

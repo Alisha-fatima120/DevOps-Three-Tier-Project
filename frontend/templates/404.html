@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Page not found | Basta{% endblock %}
+{% block content %}
+<div class="wrap page narrow">
+    <h1>This page is not in the bag</h1>
+    <p class="empty">The address may be old or mistyped. Everything in the shop is on one page.</p>
+    <a class="button" href="{{ url_for('shop') }}">Shop all products</a>
+</div>
+{% endblock %}

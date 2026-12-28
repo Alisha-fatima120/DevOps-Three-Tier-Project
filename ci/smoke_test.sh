@@ -58,7 +58,8 @@ check() {   # description, container, URL, expected text
 
 check "backend API responds"                       "$ID-backend"  http://localhost/api       "Backend API is working!"
 check "backend reads from MySQL"                   "$ID-backend"  http://localhost/api/users "ci-user"
-check "frontend serves the dashboard"              "$ID-frontend" http://localhost/          "DevOps Dashboard"
+check "frontend serves the shop"                   "$ID-frontend" http://localhost/          "Pack your bag"
+check "frontend serves the admin dashboard"        "$ID-frontend" http://localhost/admin     "DevOps Dashboard"
 check "frontend to backend to database end to end" "$ID-frontend" http://localhost/api/users "ci-user"
 # Adds, edits and deletes a record in the temporary database through all three tiers
 docker exec -i "$ID-frontend" python - <<'PYTHON'
@@ -67,7 +68,7 @@ import requests
 
 URL = "http://localhost"
 session = requests.Session()
-page = session.get(URL, timeout=10).text
+page = session.get(URL + "/admin", timeout=10).text
 session.headers["X-CSRFToken"] = re.search(r'name="csrf-token" content="([^"]+)"', page).group(1)
 
 
@@ -86,5 +87,20 @@ call("DELETE", path, 200)
 call("DELETE", path, 404)
 assert call("GET", "/api/health", 200)["database"] == "online"
 print("PASS: users can be added, edited and deleted")
+
+
+def submit(path, expected, **fields):
+    page = session.get(URL + "/product/mug", timeout=10).text
+    fields["csrf_token"] = re.search(r'name="csrf_token" value="([^"]+)"', page).group(1)
+    response = session.post(URL + path, data=fields, timeout=10)
+    assert response.status_code == 200, f"{path}: {response.status_code}"
+    assert expected in response.text, f"{path}: {expected!r} is missing"
+
+
+submit("/cart/add/mug", "Chai mug is in your cart", quantity="2")
+submit("/account", "Your account is ready", name="Smoke Shopper", email="shopper@example.com")
+submit("/checkout", "is placed")
+assert "shopper@example.com" in [row["email"] for row in call("GET", "/api/users", 200)]
+print("PASS: a visitor can fill a cart, create an account and place an order")
 PYTHON
 echo "All smoke tests passed"

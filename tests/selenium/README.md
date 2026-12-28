@@ -1,15 +1,17 @@
 # Selenium tests
 
-Automated browser tests for the dashboard of the three-tier application. They use
+Automated browser tests for the shop and the admin dashboard. They use
 Python, pytest and headless Chrome, and only read data.
 
 | File | Checks |
 |---|---|
 | `test_dashboard.py` | Page load, title, heading, layout, user records, navigation, browser errors |
+| `test_shop.py` | Shop pages, search, categories, sorting, cart, checkout, missing pages |
 | `test_api.py` | `/api/users` response, and that the table shows the same data |
 | `conftest.py` | Browser setup, waits, screenshots of failed tests |
 
-There are 15 test cases.
+There are 27 test cases. The shop tests use a cart in the test browser and stop before
+an account is created, so no records are added to the database.
 
 ## Run on your own computer
 

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% from "macros.html" import product_list %}
+{% block content %}
+<section class="hero">
+    <div class="wrap">
+        <div>
+            <h1>Pack your bag for the new semester</h1>
+            <p>Bags, notebooks and desk things for students, at prices that leave money for chai.</p>
+            <a class="button" href="{{ url_for('shop') }}">Shop all products</a>
+        </div>
+        <div class="layout">
+            {% for slug, style in [
+                ('backpack', '--w:42%;--x:29%;--y:12%;--r:-6deg'),
+                ('notebook', '--w:25%;--x:73%;--y:4%;--r:12deg'),
+                ('headphones', '--w:28%;--x:0%;--y:2%;--r:-14deg'),
+                ('calculator', '--w:25%;--x:5%;--y:55%;--r:9deg'),
+                ('mug', '--w:25%;--x:74%;--y:52%;--r:-8deg')] %}
+            <a href="{{ url_for('product_page', slug=slug) }}" style="{{ style }}">
+                <img src="{{ url_for('static', filename='products/' ~ slug ~ '.svg') }}" alt="{{ products[slug].name }}" width="200" height="200">
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section wrap">
+    <h2 class="section-head">What do you need?</h2>
+    <div class="categories">
+        {% for key, slug, color in [('bags', 'laptop-sleeve', 'sky'), ('stationery', 'gel-pens', 'rose'), ('desk', 'alarm-clock', 'leaf'), ('daily', 'water-bottle', 'sand')] %}
+        <a class="{{ color }}" href="{{ url_for('shop', category=key) }}">
+            <span>{{ categories[key] }}</span>
+            <img src="{{ url_for('static', filename='products/' ~ slug ~ '.svg') }}" alt="" width="200" height="200">
+        </a>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section wrap">
+    <div class="section-head">
+        <h2>Start with these</h2>
+        <a href="{{ url_for('shop') }}">See everything</a>
+    </div>
+    {{ product_list(popular[:8]) }}
+</section>
+
+<section class="promise">
+    <div class="wrap">
+        <h2>Free delivery from {{ free_delivery_from|rupees }}</h2>
+        <p>Order with your hostel friends and share the delivery. Smaller orders cost {{ delivery_price|rupees }} to deliver. <a href="{{ url_for('help_page') }}">Read about delivery and returns</a></p>
+    </div>
+</section>
+{% endblock %}

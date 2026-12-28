@@ -1,0 +1,27 @@
+{% macro picture(product) %}
+<div class="tile {{ product.color }}">
+    <img src="{{ url_for('static', filename='products/' ~ product.slug ~ '.svg') }}" alt="" width="200" height="200">
+</div>
+{% endmacro %}
+
+{% macro product_list(products) %}
+<ul class="products">
+    {% for product in products %}
+    <li>
+        <a href="{{ url_for('product_page', slug=product.slug) }}">
+            {{ picture(product) }}
+            <h3>{{ product.name }}</h3>
+            <span class="price">{{ product.price|rupees }}</span>
+        </a>
+    </li>
+    {% endfor %}
+</ul>
+{% endmacro %}
+
+{% macro totals_list(totals) %}
+<dl>
+    <dt>Products</dt><dd>{{ totals.subtotal|rupees }}</dd>
+    <dt>Delivery</dt><dd>{{ totals.delivery|rupees if totals.delivery else 'Free' }}</dd>
+    <dt class="total">Total</dt><dd class="total" id="total">{{ totals.total|rupees }}</dd>
+</dl>
+{% endmacro %}

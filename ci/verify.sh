@@ -7,8 +7,11 @@ get() {   # container, URL
         "import sys, urllib.request as u; r = u.urlopen(sys.argv[1], timeout=10); print(r.status, r.read().decode())" "$2"
 }
 
-grep -F 'DevOps Dashboard' <<<"$(get devops-frontend http://localhost/)" >/dev/null
-echo "PASS: frontend serves the dashboard"
+grep -F 'Pack your bag' <<<"$(get devops-frontend http://localhost/)" >/dev/null
+echo "PASS: frontend serves the shop"
+
+grep -F 'DevOps Dashboard' <<<"$(get devops-frontend http://localhost/admin)" >/dev/null
+echo "PASS: frontend serves the admin dashboard"
 
 grep -F 'Backend API is working!' <<<"$(get devops-backend http://localhost/api)" >/dev/null
 echo "PASS: backend API responds"

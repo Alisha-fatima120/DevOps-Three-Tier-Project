@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% from "macros.html" import product_list %}
+{% set heading = 'Results for “' ~ search ~ '”' if search else categories.get(category, 'All products') %}
+{% block title %}{{ heading }} | Basta{% endblock %}
+{% block content %}
+<div class="wrap page">
+    <h1>{{ heading }}</h1>
+    <div class="filters">
+        <a href="{{ url_for('shop', q=search or none) }}"{% if not category %} aria-current="page"{% endif %}>All</a>
+        {% for key, name in categories.items() %}
+        <a href="{{ url_for('shop', category=key, q=search or none) }}"{% if category == key %} aria-current="page"{% endif %}>{{ name }}</a>
+        {% endfor %}
+        <form action="{{ url_for('shop') }}">
+            {% if category %}<input type="hidden" name="category" value="{{ category }}">{% endif %}
+            {% if search %}<input type="hidden" name="q" value="{{ search }}">{% endif %}
+            <label for="sort">Sort by</label>
+            <select id="sort" name="sort">
+                {% for key, option in sorting.items() %}
+                <option value="{{ key }}"{% if sort == key %} selected{% endif %}>{{ option[0] }}</option>
+                {% endfor %}
+            </select>
+            <button type="submit">Sort</button>
+        </form>
+    </div>
+    {% if products %}
+    {{ product_list(products) }}
+    {% else %}
+    <div class="empty">
+        <p>Nothing matches your search. Try a shorter word, such as “bag” or “pen”.</p>
+        <a class="button" href="{{ url_for('shop') }}">Show all products</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
