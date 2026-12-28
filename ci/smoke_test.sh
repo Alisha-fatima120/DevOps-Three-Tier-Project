@@ -60,4 +60,31 @@ check "backend API responds"                       "$ID-backend"  http://localho
 check "backend reads from MySQL"                   "$ID-backend"  http://localhost/api/users "ci-user"
 check "frontend serves the dashboard"              "$ID-frontend" http://localhost/          "DevOps Dashboard"
 check "frontend to backend to database end to end" "$ID-frontend" http://localhost/api/users "ci-user"
+# Adds, edits and deletes a record in the temporary database through all three tiers
+docker exec -i "$ID-frontend" python - <<'PYTHON'
+import re
+import requests
+
+URL = "http://localhost"
+session = requests.Session()
+page = session.get(URL, timeout=10).text
+session.headers["X-CSRFToken"] = re.search(r'name="csrf-token" content="([^"]+)"', page).group(1)
+
+
+def call(method, path, expected, data=None):
+    response = session.request(method, URL + path, json=data, timeout=10)
+    assert response.status_code == expected, f"{method} {path}: {response.status_code} {response.text[:200]}"
+    return response.json()
+
+
+user = call("POST", "/api/users", 201, {"username": "Smoke Test", "email": "smoke@example.com"})
+path = f"/api/users/{user['id']}"
+call("POST", "/api/users", 409, {"username": "Smoke Test", "email": "smoke@example.com"})
+call("PUT", path, 200, {"username": "Edited", "email": "smoke@example.com"})
+assert "Edited" in [row["username"] for row in call("GET", "/api/users", 200)]
+call("DELETE", path, 200)
+call("DELETE", path, 404)
+assert call("GET", "/api/health", 200)["database"] == "online"
+print("PASS: users can be added, edited and deleted")
+PYTHON
 echo "All smoke tests passed"
