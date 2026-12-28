@@ -1,4 +1,4 @@
-"""Shared setup: the browser, the dashboard page and screenshots of failed tests."""
+"""Shared setup: the browser, the admin dashboard and screenshots of failed tests."""
 import base64
 import logging
 import os
@@ -59,7 +59,7 @@ def dashboard(driver, wait):
     """Opens the dashboard and waits until the user table is no longer loading."""
     driver.get("about:blank")
     driver.get_log("browser")  # forget messages from earlier tests
-    driver.get(BASE_URL + "/")
+    driver.get(BASE_URL + "/admin")
     wait.until(EC.visibility_of_element_located((By.ID, "userTable")), "The user table never appeared")
     wait.until_not(EC.text_to_be_present_in_element((By.ID, "userTable"), "Loading users"),
                    "The user table was still loading")

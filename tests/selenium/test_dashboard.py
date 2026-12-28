@@ -1,4 +1,4 @@
-"""Browser tests for the dashboard of the deployed application. They only read data."""
+"""Browser tests for the admin dashboard of the deployed application. They only read data."""
 import pytest
 from selenium.webdriver.common.by import By
 
@@ -18,8 +18,8 @@ def user_rows(page):
     return [texts(row, "td") for row in page.find_elements(By.CSS_SELECTOR, "#userTable tr")]
 
 
-def test_homepage_loads(dashboard, base_url):
-    assert dashboard.current_url == base_url + "/"
+def test_dashboard_loads(dashboard, base_url):
+    assert dashboard.current_url == base_url + "/admin"
     assert dashboard.execute_script("return document.readyState") == "complete"
 
 
