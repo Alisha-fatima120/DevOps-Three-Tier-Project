@@ -13,6 +13,7 @@ RUN for file in backend frontend tests/unit; do \
 
 COPY backend/app.py backend/
 COPY frontend/app.py frontend/catalog.json frontend/
+COPY frontend/static frontend/static
 COPY frontend/templates frontend/templates
 COPY tests/unit/coverage.ini tests/unit/conftest.py tests/unit/test_backend.py tests/unit/test_frontend.py tests/unit/test_security.py tests/unit/test_store.py tests/unit/
 
