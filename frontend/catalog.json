@@ -1,0 +1,26 @@
+{
+  "categories": {
+    "bags": "Bags",
+    "stationery": "Stationery",
+    "desk": "Desk",
+    "daily": "Everyday"
+  },
+  "products": [
+    {"slug": "backpack", "name": "Campus backpack", "category": "bags", "price": 4200, "color": "sky", "popular": true, "text": "A two-pocket backpack that fits a 15 inch laptop, three registers and your lunch.", "details": ["22 litre main pocket", "Padded straps", "Water-resistant cloth"]},
+    {"slug": "tote-bag", "name": "Canvas tote", "category": "bags", "price": 950, "color": "sand", "popular": false, "text": "A light cotton bag for days with one book and no laptop.", "details": ["Thick cotton canvas", "Long shoulder handles", "Machine washable"]},
+    {"slug": "laptop-sleeve", "name": "Laptop sleeve", "category": "bags", "price": 1650, "color": "leaf", "popular": false, "text": "A padded sleeve that slides into any bag and keeps your laptop free of scratches.", "details": ["Fits 13 to 15.6 inch laptops", "Soft inner lining", "Front pocket for a charger"]},
+    {"slug": "notebook", "name": "Spiral notebook", "category": "stationery", "price": 380, "color": "sun", "popular": true, "text": "200 ruled pages that lie flat, so you can write right up to the spiral.", "details": ["A4 size, 200 pages", "80 gsm paper", "Pocket inside the back cover"]},
+    {"slug": "gel-pens", "name": "Gel pens, pack of 4", "category": "stationery", "price": 320, "color": "sky", "popular": false, "text": "Red, blue, yellow and green pens that dry quickly and do not smudge.", "details": ["0.5 mm tip", "Quick-drying ink", "Refills available"]},
+    {"slug": "highlighters", "name": "Highlighters, pack of 3", "category": "stationery", "price": 290, "color": "leaf", "popular": true, "text": "Three soft colours for marking the parts that will be in the exam.", "details": ["Yellow, pink and blue", "Wide and thin edge", "Does not show through the page"]},
+    {"slug": "geometry-set", "name": "Geometry set", "category": "stationery", "price": 540, "color": "rose", "popular": false, "text": "A set square and a 15 cm ruler with markings that do not rub off.", "details": ["45 degree set square", "15 cm ruler", "Shatter-resistant plastic"]},
+    {"slug": "sticky-notes", "name": "Sticky notes", "category": "stationery", "price": 180, "color": "sky", "popular": false, "text": "Two pads of 100 notes for page marks, reminders and to-do lists.", "details": ["76 x 76 mm", "200 sheets in total", "Peels off cleanly"]},
+    {"slug": "calculator", "name": "Scientific calculator", "category": "desk", "price": 2450, "color": "rose", "popular": true, "text": "Handles fractions, trigonometry and statistics, with keys you can press without looking.", "details": ["240 functions", "Solar and battery power", "Slide-on cover"]},
+    {"slug": "desk-lamp", "name": "Study lamp", "category": "desk", "price": 2900, "color": "leaf", "popular": true, "text": "A bendable lamp with warm light for late nights and cool light for early mornings.", "details": ["Three brightness levels", "Turns 180 degrees", "USB powered"]},
+    {"slug": "alarm-clock", "name": "Twin bell alarm clock", "category": "desk", "price": 1350, "color": "sun", "popular": false, "text": "Loud enough for an 8 am class. Your phone can stay in another room.", "details": ["Two metal bells", "Night light button", "Runs on one AA battery"]},
+    {"slug": "headphones", "name": "Wireless headphones", "category": "desk", "price": 5600, "color": "sun", "popular": true, "text": "Soft over-ear headphones for recorded lectures and noisy hostels.", "details": ["30 hour battery", "Built-in microphone", "Folds flat"]},
+    {"slug": "water-bottle", "name": "Steel water bottle", "category": "daily", "price": 1450, "color": "rose", "popular": true, "text": "Keeps water cold through a full day of classes.", "details": ["750 ml", "Double-wall steel", "Leak-proof lid"]},
+    {"slug": "mug", "name": "Chai mug", "category": "daily", "price": 690, "color": "sky", "popular": true, "text": "A 350 ml mug with a handle wide enough for your whole hand.", "details": ["350 ml ceramic", "Microwave safe", "Dishwasher safe"]},
+    {"slug": "lunch-box", "name": "Lunch box", "category": "daily", "price": 1250, "color": "leaf", "popular": false, "text": "Two closed sections, so the salan stays away from the roti.", "details": ["Two sections", "Click-shut lid", "Includes spoon and fork"]},
+    {"slug": "umbrella", "name": "Folding umbrella", "category": "daily", "price": 1100, "color": "sand", "popular": false, "text": "Opens with one hand and fits in the side pocket of the campus backpack.", "details": ["95 cm wide when open", "Steel frame", "Comes with a cover"]}
+  ]
+}

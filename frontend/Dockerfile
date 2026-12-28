@@ -7,8 +7,9 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir --only-binary :all: --require-hashes -r requirements.txt
 
 # Copy only the files the application needs
-COPY app.py .
+COPY app.py catalog.json ./
 COPY templates ./templates
+COPY static ./static
 
 # Run as an unprivileged user instead of root
 RUN useradd --system --no-create-home appuser
