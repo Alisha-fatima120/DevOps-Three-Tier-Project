@@ -14,11 +14,13 @@ This project demonstrates a 3-tier web application built using Docker, consistin
 
 ## Description
 
-This project showcases a Dockerized 3-tier web application. It includes a Flask-based frontend, a Flask-based backend, and a MySQL database.
+This project showcases a Dockerized 3-tier web application: Basta, a practice online shop for
+students, with an admin dashboard under `/admin`. It includes a Flask-based frontend, a Flask-based backend, and a MySQL database.
 
 ## Features
 
-- User-friendly web interface.
+- Shop with search, categories, product pages, cart, accounts and orders.
+- Admin dashboard with user management and live status.
 - Separation of concerns using a 3-tier architecture.
 - Dockerized application for consistent deployment.
 
