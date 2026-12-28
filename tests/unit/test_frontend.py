@@ -13,7 +13,7 @@ def client(load_app):
 
 
 def test_dashboard_page(client):
-    response = client.get("/")
+    response = client.get("/admin")
     assert response.status_code == 200
     assert b"DevOps Dashboard" in response.data
 
