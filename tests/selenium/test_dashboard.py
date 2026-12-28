@@ -14,7 +14,7 @@ def texts(root, selector):
 
 
 def user_rows(page):
-    """The table as a list of rows: [id, username, email, status]."""
+    """The table as a list of rows: [id, username, email, actions]."""
     return [texts(row, "td") for row in page.find_elements(By.CSS_SELECTOR, "#userTable tr")]
 
 
@@ -34,7 +34,7 @@ def test_main_heading(dashboard):
 def test_frontend_layout(dashboard):
     assert dashboard.find_element(By.CSS_SELECTOR, "aside.sidebar").is_displayed()
     assert texts(dashboard, ".cards .card p") == ["Total Users", "Backend Status", "Database Status"]
-    assert texts(dashboard, "#users th") == ["ID", "Username", "Email", "Status"]
+    assert texts(dashboard, "#users th") == ["ID", "Username", "Email", "Actions"]
     assert texts(dashboard, ".service h3") == ["Frontend", "Backend", "Database"]
 
 
@@ -67,6 +67,24 @@ def test_navigation(dashboard, wait, link, target):
     wait.until(lambda page: page.execute_script(
         "const box = document.getElementById(arguments[0]).getBoundingClientRect();"
         "return box.top >= -1 && box.top < window.innerHeight", target), f"#{target} is not in view")
+
+
+def test_live_status(dashboard, wait):
+    wait.until(lambda page: texts(page, "#backendStatus, #databaseStatus") == ["Online", "Online"],
+               "The backend and database were not reported as online")
+    assert dashboard.find_element(By.ID, "serverName").text != "-"
+
+
+def test_search_filters_the_table(dashboard):
+    dashboard.find_element(By.ID, "search").send_keys("sara@example")
+    assert [row[1] for row in user_rows(dashboard)] == ["Sara"]
+
+
+def test_add_user_form_opens(dashboard, wait):
+    dashboard.find_element(By.ID, "addButton").click()
+    wait.until(lambda page: page.find_element(By.ID, "nameInput").is_displayed(), "The form did not open")
+    dashboard.find_element(By.ID, "cancelButton").click()
+    assert not dashboard.find_element(By.ID, "userDialog").is_displayed()
 
 
 def test_no_browser_errors(dashboard):
